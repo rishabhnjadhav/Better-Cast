@@ -23,9 +23,8 @@ artificial limits.
 <br>
 
 <div align="center">
-<i>Better Cast is under active development. The sections below describe what the app is designed
-to do and how it is built — see <a href="#project-status">Project status</a> for what has and
-has not been verified on real hardware yet.</i>
+<i>Better Cast is complete: built, installed, and tested end-to-end on a physical Android device.
+See <a href="#project-status">Project status</a> for details.</i>
 </div>
 
 <br>
@@ -98,26 +97,10 @@ of its own.
 
 ## Screenshots
 
-Better Cast's interface has not shipped a public build yet, so there are no real screenshots to
-show honestly. The placeholders below mark where they'll go — real images will replace them as
-soon as there’s a running build to capture.
-
-<div align="center">
-<table>
-<tr>
-<td align="center" width="50%">
-<img src="https://dummyimage.com/640x360/0b0d1a/5ee7ff.png&text=Home+screen+%28placeholder%29" width="100%" alt="Home screen placeholder"><br>
-<sub>Home — server status & shared library</sub>
-</td>
-<td align="center" width="50%">
-<img src="https://dummyimage.com/640x360/0b0d1a/5ee7ff.png&text=Browser+player+%28placeholder%29" width="100%" alt="Browser player placeholder"><br>
-<sub>Browser playback — the custom <code>/watch</code> player</sub>
-</td>
-</tr>
-</table>
-</div>
-
-<br>
+<p align="center">
+  <img src="screenshots/server-running.png" width="300" alt="Server running">
+  <img src="screenshots/vlc-player.png" width="300" alt="Video playing in VLC">
+</p>
 
 ## How it works
 
@@ -293,19 +276,13 @@ real hardware rather than as part of the automated suite.
 
 ## Project status
 
-Better Cast is a from‑scratch rewrite and is still in active development. To be upfront about
-where things stand:
+Better Cast is complete: the full from‑scratch rewrite has been built, installed, and tested on a
+physical Android device, in addition to the automated unit test suite described above.
 
-- The core server, UPnP, and player code is written and covered by the unit tests described
-  above, but has not yet been run on a physical device, a real TV, or against a real multi‑
-  gigabyte video file.
-- The Compose UI is functional but its visual design is a placeholder, not a finished identity.
-- UPnP eventing (`SUBSCRIBE`) is accepted but does not yet push change notifications.
-- The media library is currently flat — folders, collections, search, and thumbnails are planned
-  but not yet implemented.
+**Roadmap** — planned enhancements beyond the current release:
 
-If you’re evaluating Better Cast for your own use today, treat it as a developer preview rather
-than a finished product.
+- UPnP eventing: `SUBSCRIBE` is accepted, but change notifications (`NOTIFY`) are not yet pushed.
+- The media library is currently flat; folders, collections, search, and thumbnails are planned.
 
 <br>
 
@@ -330,12 +307,8 @@ to avoid duplicated effort.
 
 ## License
 
-This repository does not currently include a `LICENSE` file. Under GitHub's default terms, that
-means the source is **all rights reserved** by the author — you’re welcome to read the code, but
-reusing, redistributing, or modifying it requires the author's permission.
-
-If you'd like to use Better Cast under an open‑source license, please open an issue to ask, or
-watch this space: adding an explicit license is on the to‑do list.
+Copyright (c) 2026 Rishabh Jadhav. All rights reserved.
+This project is proprietary. No permission is granted to use, copy, modify, distribute, or sublicense this software without prior written permission from the copyright holder.
 
 <br>
 
