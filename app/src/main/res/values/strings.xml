@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Better Cast</string>
+    <string name="tagline">Your media. Your network.</string>
+    <string name="channel_name">Sharing status</string>
+    <string name="notif_title">Better Cast is sharing</string>
+    <string name="notif_starting">Starting…</string>
+    <string name="notif_waiting">Waiting for Wi-Fi…</string>
+    <string name="notif_stop">Stop</string>
+    <string name="err_no_network">Connect to Wi-Fi (or turn on your hotspot) first.</string>
+    <string name="err_bind">Could not open a server port.</string>
+    <string name="sharing_on">Sharing on your network</string>
+    <string name="server_stopped">Server stopped</string>
+    <string name="discovery_active">Visible to DLNA players on this Wi-Fi</string>
+    <string name="discovery_unavailable">Discovery unavailable — open the link above in a player</string>
+    <string name="discovery_off">Discovery paused</string>
+    <string name="stats">%1$d active · %2$s sent · %3$s/s</string>
+    <string name="stop_sharing">Stop sharing</string>
+    <string name="start_sharing">Start sharing</string>
+    <string name="add_to_start">Add at least one file to share.</string>
+    <string name="shared_media">Shared media (%1$d)</string>
+    <string name="add_files">Add files</string>
+    <string name="empty_library">Nothing shared yet. Add videos, photos or music to make them available to your TV.</string>
+    <string name="item_detail">%1$s · %2$s</string>
+    <string name="unknown_size">unknown size</string>
+    <string name="remove_item">Remove %1$s</string>
+    <string name="privacy_note">While sharing, any device on the same Wi-Fi network can open the files listed above. Nothing leaves your network and no account is used.</string>
+    <string name="copy_address">Copy address</string>
+    <string name="copied">Copied</string>
+    <string name="err_start">Could not start sharing.</string>
+    <string name="battery_hint">Streaming can pause when the screen has been off for a long time.</string>
+    <string name="battery_action">Allow background streaming</string>
+</resources>
