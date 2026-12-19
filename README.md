@@ -97,10 +97,16 @@ of its own.
 
 ## Screenshots
 
-<p align="center">
-  <img src="screenshots/server-running.png" width="300" alt="Server running">
-  <img src="screenshots/vlc-player.png" width="300" alt="Video playing in VLC">
-</p>
+<table>
+  <tr>
+    <td valign="top" align="center">
+      <img src="screenshots/server-running.png" width="280" alt="Better Cast server running">
+    </td>
+    <td valign="top" align="center">
+      <img src="screenshots/vlc-player.png" width="420" alt="Video playing in VLC">
+    </td>
+  </tr>
+</table>
 
 ## How it works
 
