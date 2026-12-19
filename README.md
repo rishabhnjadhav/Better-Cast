@@ -14,7 +14,7 @@ artificial limits.
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](#)
 [![DLNA/UPnP](https://img.shields.io/badge/protocol-UPnP%20%2F%20DLNA-555)](#)
 [![Last commit](https://img.shields.io/github/last-commit/rishabhnjadhav/Better-Cast)](https://github.com/rishabhnjadhav/Better-Cast/commits/main)
-[![License](https://img.shields.io/github/license/rishabhnjadhav/Better-Cast)](#license)
+[![License: Proprietary](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 
 <sub>No account · No cloud storage · No analytics · No ads · Nothing leaves your network</sub>
 
@@ -171,55 +171,6 @@ this codebase, which is why they're small enough to read end‑to‑end.
 
 <br>
 
-## Getting started
-
-### Prerequisites
-
-- Android Studio (current stable) or a standalone JDK 17 + Gradle toolchain
-- Android SDK Platform 35
-- An Android device or emulator running Android 8.0 (API 26) or later, on the same Wi‑Fi network
-  as whatever you want to stream to
-
-### Clone and open
-
-```bash
-git clone https://github.com/rishabhnjadhav/Better-Cast.git
-cd Better-Cast
-```
-
-Open the folder in Android Studio and let it sync — this project does not currently commit a
-Gradle wrapper, so Android Studio (or a local `gradle wrapper --gradle-version 8.9`) generates one
-on first sync.
-
-### Required configuration
-
-Before the first build, set these in `gradle.properties`:
-
-| Property | Purpose |
-|---|---|
-| `APPLICATION_ID` | The app's package ID. Must stay identical across releases for in‑place upgrades to work. |
-| `VERSION_CODE` | Must be higher than your previously published release; release builds are refused otherwise. |
-| `VERSION_NAME` | Human‑readable version string. |
-
-For a signed release build, also add a git‑ignored `keystore.properties` with `storeFile`,
-`storePassword`, `keyAlias`, and `keyPassword` pointing at your signing keystore.
-
-### Build
-
-```bash
-./gradlew :app:testDebugUnitTest   # run the JVM test suite
-./gradlew :app:assembleDebug       # build a debug APK
-```
-
-### Run it
-
-1. Install the APK on an Android phone.
-2. Connect the phone and your TV (or another device) to the same Wi‑Fi network.
-3. Open Better Cast, add the files you want to share, and start sharing.
-4. On the TV, open VLC or another DLNA‑aware player and browse for the server — or open the
-   address Better Cast shows directly in a browser.
-
-<br>
 
 ## Project structure
 
@@ -247,32 +198,6 @@ better-cast/
 
 The `http`, `upnp`, `server`, and `media` packages contain no Android‑specific classes, so most of
 the networking and protocol logic runs — and is tested — as plain JVM code.
-
-<br>
-
-## Testing
-
-The test suite runs entirely on the JVM, no emulator required:
-
-```bash
-./gradlew :app:testDebugUnitTest
-```
-
-It covers:
-
-- **HTTP parsing** — request parsing edge cases, malformed input, oversized bodies
-- **Byte‑range handling** — closed, open‑ended, and suffix ranges; unsatisfiable ranges; large
-  (multi‑gigabyte) offsets
-- **UPnP `ContentDirectory`** — `Browse` paging, metadata lookups, SOAP fault codes, XML escaping
-- **The media server itself** — an in‑process HTTP server test using a synthetic multi‑gigabyte
-  file (no real large file needed), covering deep seeks, concurrent clients, mid‑stream
-  disconnects, and malformed requests
-- **Peer policy** — that only local/private‑network addresses are ever served
-- **Adaptive chunk sizing** — the streaming buffer's response to fast and slow clients
-
-`tools/bench.sh` is a separate, manual script for exercising a *running* server from the command
-line with `curl` — seek latency, throughput, and parallel clients — intended for testing against
-real hardware rather than as part of the automated suite.
 
 <br>
 
