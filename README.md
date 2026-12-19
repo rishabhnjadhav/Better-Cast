@@ -201,18 +201,6 @@ the networking and protocol logic runs — and is tested — as plain JVM code.
 
 <br>
 
-## Project status
-
-Better Cast is complete: the full from‑scratch rewrite has been built, installed, and tested on a
-physical Android device, in addition to the automated unit test suite described above.
-
-**Roadmap** — planned enhancements beyond the current release:
-
-- UPnP eventing: `SUBSCRIBE` is accepted, but change notifications (`NOTIFY`) are not yet pushed.
-- The media library is currently flat; folders, collections, search, and thumbnails are planned.
-
-<br>
-
 ## Contributing
 
 Contributions, bug reports, and ideas are welcome.
