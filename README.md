@@ -53,8 +53,7 @@ share, and your phone becomes a UPnP/DLNA media server on your local Wi‑Fi —
 
 - Your TV, VLC, or any other DLNA player discovers it automatically.
 - Any browser on the same network can open it directly and play your media with a built‑in player.
-- Everything is served exactly as it is stored — no transcoding, no quality loss, no internet
-  connection required.
+- Everything is served exactly as it is stored.
 
 If you’ve ever wanted to throw a video from your phone onto the living‑room TV without signing
 into yet another service, that’s the itch Better Cast scratches.
