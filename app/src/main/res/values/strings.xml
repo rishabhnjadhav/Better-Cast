@@ -29,4 +29,53 @@
     <string name="err_start">Could not start sharing.</string>
     <string name="battery_hint">Streaming can pause when the screen has been off for a long time.</string>
     <string name="battery_action">Allow background streaming</string>
+
+    <string name="copy_link">Copy link</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
+    <string name="theme_to_dark">Switch to dark mode</string>
+    <string name="theme_to_light">Switch to light mode</string>
+    <string name="vlc_instructions">VLC instructions</string>
+    <string name="vlc_title">Play with VLC</string>
+    <string name="vlc_tab_pc">PC</string>
+    <string name="vlc_tab_tv">TV</string>
+    <string name="vlc_server_stopped">Start sharing on the Home screen to get this file\'s link.</string>
+    <string name="vlc_step1">Open VLC on your PC.</string>
+    <string name="vlc_step2">Go to Media → Open Network Stream.</string>
+    <string name="vlc_step3">Paste the copied link.</string>
+    <string name="vlc_step4">Press Play.</string>
+
+    <string name="how_to_use">How to use</string>
+    <string name="how_to_use_intro">Better Cast turns your phone into a small media server on your Wi-Fi. Here\'s how to get your media onto a TV or a PC.</string>
+
+    <string name="howto_pc_title">Stream to a PC</string>
+    <string name="howto_pc_step1">Start the server on the Home screen.</string>
+    <string name="howto_pc_step2">On the Home screen, tap Copy link under the file you want to play.</string>
+    <string name="howto_pc_step3">Open VLC on your PC.</string>
+    <string name="howto_pc_step4">Go to Media → Open Network Stream.</string>
+    <string name="howto_pc_step5">Paste the link and click Play.</string>
+
+    <string name="howto_tv_title">Stream to a TV</string>
+    <string name="howto_tv_step1">Connect the phone and the TV to the same Wi-Fi network.</string>
+    <string name="howto_tv_step2">Start the server on the Home screen.</string>
+    <string name="howto_tv_step3">Open VLC on your TV and scroll down to Local Network.</string>
+    <string name="howto_tv_step4">Browse for the server, or enter the link, depending on what the player supports.</string>
+    <string name="howto_tv_step5">Select a file and play it.</string>
+
+    <string name="howto_tv_dlna_title">If your TV app can browse for servers (DLNA)</string>
+    <string name="howto_tv_dlna_body">Many Smart TV apps and some VLC builds can discover \"Better Cast\" on the network automatically. Open the app\'s list of servers or network shares, select Better Cast, and browse your shared files directly — no link needed.</string>
+    <string name="howto_tv_url_title">If your player only takes a network URL</string>
+    <string name="howto_tv_url_body">If the player can\'t browse for servers but lets you enter a network stream address (for example VLC\'s Open Network Stream), use the same link as for a PC.</string>
+    <string name="howto_tv_disclaimer">Not every TV or TV app supports both of these — check what your specific player offers before assuming either will work.</string>
+
+    <string name="howto_copy_title">Your server address</string>
+    <string name="howto_copy_hint">Open it in any browser on the same network. For VLC, use Copy link on a file.</string>
+    <string name="howto_copy_not_running">Start sharing on the Home screen to get your link.</string>
+
+    <string name="howto_troubleshoot_title">Troubleshooting</string>
+    <string name="howto_tip_same_network">Phone and PC/TV must be on the exact same Wi-Fi network — a phone on mobile data or a different network won\'t connect, even if the other device is online.</string>
+    <string name="howto_tip_isolation">Some Wi-Fi networks (guest networks, public or office Wi-Fi) block devices from reaching each other, often called \"AP isolation\" or \"client isolation.\" Try a home network, or ask about this setting on the router.</string>
+    <string name="howto_tip_firewall">A firewall or antivirus on the PC can block VLC from reaching the phone. If playback fails, allow VLC through the firewall or test with it briefly disabled.</string>
+    <string name="howto_tip_vpn">A VPN running on either device can route traffic away from the local network and break both discovery and playback. Turn it off while using Better Cast.</string>
+    <string name="howto_tip_ip_changed">If the phone reconnects to Wi-Fi, its address can change. Copy the link again from the Home screen if an old one stops working.</string>
 </resources>

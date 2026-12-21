@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.text.format.Formatter
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -31,7 +32,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ColorScheme
@@ -40,6 +43,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
@@ -47,9 +51,11 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -77,14 +83,55 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { BetterCastTheme { HomeScreen() } }
+        setContent {
+            // null = no saved choice yet, so follow the Android system theme; set by the header toggle.
+            val themePreference = remember { ThemePreference(applicationContext) }
+            var darkOverride by remember { mutableStateOf(themePreference.read()) }
+            val dark = darkOverride ?: isSystemInDarkTheme()
+
+            // Keep status/navigation bar icon contrast in step with the app theme, not only the system's.
+            DisposableEffect(dark) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(
+                        android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT,
+                    ) { dark },
+                    navigationBarStyle = SystemBarStyle.auto(
+                        android.graphics.Color.argb(0xe6, 0xFF, 0xFF, 0xFF),
+                        android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b),
+                    ) { dark },
+                )
+                onDispose { }
+            }
+
+            BetterCastTheme(darkTheme = dark) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    // Local two-screen navigation: no nav-compose dependency needed for one extra screen.
+                    // Saveable, so neither a theme switch nor a system-driven recreation resets it.
+                    var screen by rememberSaveable { mutableStateOf(AppScreen.Home) }
+                    when (screen) {
+                        AppScreen.Home -> HomeScreen(
+                            darkTheme = dark,
+                            onToggleTheme = {
+                                val next = !dark
+                                darkOverride = next
+                                themePreference.save(next)
+                            },
+                            onHowToUse = { screen = AppScreen.HowToUse },
+                        )
+                        AppScreen.HowToUse -> HowToUseScreen(onBack = { screen = AppScreen.Home })
+                    }
+                }
+            }
+        }
     }
 }
 
+private enum class AppScreen { Home, HowToUse }
+
 /** Functional baseline theme. The visual identity is a separate, approval-gated step. */
 @Composable
-fun BetterCastTheme(content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
+fun BetterCastTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    val dark = darkTheme
     val context = LocalContext.current
     val scheme: ColorScheme = when {
         Build.VERSION.SDK_INT >= 31 -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -95,16 +142,19 @@ fun BetterCastTheme(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(darkTheme: Boolean, onToggleTheme: () -> Unit, onHowToUse: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val library = CastRuntime.library
     val items by library.itemsFlow.collectAsStateWithLifecycle()
     val state by CastRuntime.state.collectAsStateWithLifecycle()
     var copied by remember { mutableStateOf(false) }
+    var copiedItemId by remember { mutableStateOf<String?>(null) }
+    var vlcItemId by remember { mutableStateOf<String?>(null) }
     var batteryUnrestricted by remember { mutableStateOf(true) }
 
     LaunchedEffect(copied) { if (copied) { delay(1500); copied = false } }
+    LaunchedEffect(copiedItemId) { if (copiedItemId != null) { delay(1500); copiedItemId = null } }
     LifecycleResumeEffect(Unit) { // the user may change this in system settings and come back
         batteryUnrestricted = context.getSystemService(PowerManager::class.java)
             ?.isIgnoringBatteryOptimizations(context.packageName) ?: true
@@ -124,6 +174,15 @@ fun HomeScreen() {
         if (needsPermission) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS) else CastService.start(context)
     }
 
+    // Looked up by id so removing the file (or stopping the server) updates or closes the dialog.
+    items.firstOrNull { it.id == vlcItemId }?.let { item ->
+        VlcInstructionsDialog(
+            item = item,
+            url = directMediaUrl(state.httpUrl.takeIf { state.running }, item),
+            onDismiss = { vlcItemId = null },
+        )
+    }
+
     Scaffold { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -135,9 +194,27 @@ fun HomeScreen() {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Column {
-                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
-                    Text(stringResource(R.string.tagline), style = MaterialTheme.typography.bodyLarge)
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
+                        Text(stringResource(R.string.tagline), style = MaterialTheme.typography.bodyLarge)
+                    }
+                    Row {
+                        // Moon in light mode (tap for dark), sun in dark mode (tap for light).
+                        IconButton(onClick = onToggleTheme) {
+                            Icon(
+                                painterResource(if (darkTheme) R.drawable.ic_sun else R.drawable.ic_moon),
+                                contentDescription = stringResource(if (darkTheme) R.string.theme_to_light else R.string.theme_to_dark),
+                            )
+                        }
+                        IconButton(onClick = onHowToUse) {
+                            Icon(Icons.Default.Info, contentDescription = stringResource(R.string.how_to_use))
+                        }
+                    }
                 }
             }
             item {
@@ -235,6 +312,20 @@ fun HomeScreen() {
                             ),
                             style = MaterialTheme.typography.bodySmall,
                         )
+                        val itemUrl = directMediaUrl(state.httpUrl.takeIf { state.running }, item)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            TextButton(
+                                onClick = { itemUrl?.let { copyAddress(context, it); copiedItemId = item.id } },
+                                enabled = itemUrl != null,
+                                contentPadding = PaddingValues(horizontal = 8.dp),
+                            ) {
+                                Text(stringResource(if (copiedItemId == item.id) R.string.copied else R.string.copy_link))
+                            }
+                            TextButton(
+                                onClick = { vlcItemId = item.id },
+                                contentPadding = PaddingValues(horizontal = 8.dp),
+                            ) { Text(stringResource(R.string.vlc_instructions)) }
+                        }
                     }
                     IconButton(onClick = { scope.launch { library.remove(item.id) } }) {
                         Icon(Icons.Default.Close, contentDescription = stringResource(R.string.remove_item, item.name))
@@ -251,7 +342,8 @@ fun HomeScreen() {
     }
 }
 
-private fun copyAddress(context: Context, url: String) {
+/** Shared with HowToUseScreen so both copy the server link the same way. */
+internal fun copyAddress(context: Context, url: String) {
     context.getSystemService(ClipboardManager::class.java)
         ?.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.app_name), url))
 }
